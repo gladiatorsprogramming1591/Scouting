@@ -4,10 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Website | Home</title>
-
+    <title>Greece Gladiators Robotics Scout</title>
+    <link rel="icon" type="image/x-icon" href="media/1591 Logo.png">
     <link rel="stylesheet" href="style.css">
+    
 </head>
+
+
 <body>
 
     <!-- Navigation Bar -->
@@ -34,16 +37,11 @@
                     scouting app that team 1591 developed to scout and collect data during an FRC competition.
                 </p>
 
-                <!-- Navigation Buttons
                 <div class="hero-buttons">
-                    <a href="about.html" class="btn btn-primary">
-                        Learn More
+                    <a href="https://www.gladiatorsrobotics.org/home" class="btn btn-primary">
+                        Visit our main website!
                     </a>
-
-                    <a href="services.html" class="btn btn-secondary">
-                        Explore
-                    </a>
-                </div> -->
+                </div>
 
             </div>
         </section>
@@ -59,15 +57,45 @@
                     <p>
                         Currently develop...
                     </p>
-                    <!-- <a href="about.html">Read More →</a> -->
                 </div>
 
-                <div class="feature-card">
-                    <h3>Rebuilt</h3>
-                    <p>
-                        Discover the our 2026 season scouting app.
-                    </p>
-                    <a href="Scouting2026/2026_scouting.html">Explore →</a>
+               <div class="feature-card expandable-card" id="rebuiltCard">
+
+                    <div class="card-header">
+                        <h3>Rebuilt</h3>
+                        <p>
+                            Discover our 2026 season scouting app.
+                        </p>
+
+                        <p class="expand-hint">
+                            Click to learn more
+                        </p>
+                        <span class="expand-indicator">+</span>
+                    </div>
+
+                    <div class="card-details">
+                        <div class="card-details-content">
+                            <h4>2026 - Rebuilt</h4>
+
+                            <p>
+                                Learn more about our scouting app for the 2026 FIRST Robotics season, Rebuilt.
+                                The app will collect necessary data during the game, those data will then be scanned to 
+                                our Google Sheet (originated by Kevin Leonard, a mentor from team 3456 and 5254) 
+                                to organize and analyze the data. 
+                            </p>
+
+                            <a href="Scouting2026/2026_scouting.html"
+                            class="card-link">
+                                Scouting App
+                            </a>
+                            <br>
+                            <a href="https://docs.google.com/spreadsheets/d/1day4XuxrSRclvqB6X0dy32ifAH5TC4N98R6bnKkwPwc/edit?gid=0#gid=0"
+                            class="card-link">
+                                Google Sheet Template
+                            </a>
+                        </div>
+                    </div>
+
                 </div>
 
 
@@ -81,4 +109,7 @@
     </footer>
 
 </body>
+
+<script src="script.js"></script>
 </html>
+

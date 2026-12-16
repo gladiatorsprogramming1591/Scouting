@@ -150,7 +150,9 @@ body {
 .feature-container {
     display: flex;
     justify-content: center;
+    align-items: flex-start;
     gap: 25px;
+    flex-wrap: wrap;
 }
 
 .feature-card {
@@ -186,6 +188,15 @@ body {
     text-decoration: none;
 }
 
+.expand-hint {
+    color: rgb(157, 157, 157) !important;
+    transition: opacity 0.3s ease;
+}
+
+.expandable-card.expanded .expand-hint {
+    display: none;
+}
+
 /* Footer */
 footer {
     background-color: #222;
@@ -193,6 +204,104 @@ footer {
     text-align: center;
     padding: 20px;
 }
+
+/* Expandable Feature Card */
+    .expandable-card {
+        position: relative;
+        cursor: pointer;
+        text-align: left;
+
+        transition:
+            flex 0.5s ease,
+            max-width 0.5s ease,
+            box-shadow 0.5s ease,
+            transform 0.3s ease;
+    }
+
+    /* Card Header */
+    .card-header {
+        position: relative;
+    }
+
+    .expand-indicator {
+        position: absolute;
+        top: 0;
+        right: 0;
+
+        font-size: 24px;
+        font-weight: bold;
+
+        transition: transform 0.4s ease;
+    }
+
+    /* Hidden Information */
+    .card-details {
+        display: grid;
+        grid-template-rows: 0fr;
+
+        opacity: 0;
+        transition:
+            grid-template-rows 0.5s ease,
+            opacity 0.4s ease;
+    }
+
+    .card-details-content {
+        overflow: hidden;
+        min-height: 0;
+    }
+
+    .card-details h4 {
+        margin-top: 25px;
+        margin-bottom: 15px;
+    }
+
+    .card-details p {
+        line-height: 1.7;
+    }
+
+    .card-details ul {
+        margin: 15px 0 20px 20px;
+        color: #666;
+        line-height: 1.8;
+    }
+
+    /* Expanded State */
+    .expandable-card.expanded {
+        max-width: 550px;
+        flex: 1.5;
+
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+    }
+
+    .expandable-card.expanded .card-details {
+        grid-template-rows: 1fr;
+        opacity: 1;
+    }
+
+    .expandable-card.expanded .expand-indicator {
+        transform: rotate(45deg);
+    }
+
+    /* Scouting App Link */
+    .card-link {
+        display: inline-block;
+        margin-top: 10px;
+
+        color: #2a5298;
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+    .card-link:hover {
+        text-decoration: underline;
+    }
+
+    /* Expanded card hover behavior */
+    .expandable-card.expanded:hover {
+        transform: none;
+    }
+
+    
 
 /* Responsive Design */
 @media (max-width: 768px) {
@@ -226,4 +335,8 @@ footer {
         width: 100%;
     }
     
+    .expandable-card.expanded {
+            max-width: 100%;
+            flex: 1;
+    }
 }
